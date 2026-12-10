@@ -227,9 +227,18 @@ const authProvider: AuthProvider = {
     const { data } = await supabaseClient.auth.getUser();
 
     if (data?.user) {
+      const { data: profile } = await supabaseClient
+        .from("profiles")
+        .select("display_name, avatar_emoji, avatar_color")
+        .eq("id", data.user.id)
+        .maybeSingle();
+
       return {
-        ...data.user,
-        name: data.user.email,
+        id: data.user.id,
+        email: data.user.email,
+        name: profile?.display_name ?? data.user.email,
+        avatar_emoji: profile?.avatar_emoji,
+        avatar_color: profile?.avatar_color,
       };
     }
 

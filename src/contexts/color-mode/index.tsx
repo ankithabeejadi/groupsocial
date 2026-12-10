@@ -5,7 +5,6 @@ import {
   useState,
 } from "react";
 import { ConfigProvider, theme } from "antd";
-import { RefineThemes } from "@refinedev/antd";
 
 type ColorModeContextType = {
   mode: string;
@@ -31,6 +30,7 @@ export const ColorModeContextProvider: React.FC<PropsWithChildren> = ({
 
   useEffect(() => {
     window.localStorage.setItem("colorMode", mode);
+    document.documentElement.dataset.mode = mode;
   }, [mode]);
 
   const setColorMode = () => {
@@ -51,10 +51,29 @@ export const ColorModeContextProvider: React.FC<PropsWithChildren> = ({
       }}
     >
       <ConfigProvider
-        // you can change the theme colors here. example: ...RefineThemes.Magenta,
         theme={{
-          ...RefineThemes.Blue,
           algorithm: mode === "light" ? defaultAlgorithm : darkAlgorithm,
+          token: {
+            colorPrimary: "#A3E04A",
+            colorInfo: "#0A6B55",
+            colorSuccess: "#1FBF8F",
+            colorWarning: "#FFB400",
+            colorError: "#E5484D",
+            colorLink: "#0A6B55",
+            borderRadius: 16,
+            lineWidth: 1,
+            controlHeight: 44,
+            fontFamily: '"Plus Jakarta Sans", system-ui, sans-serif',
+            colorBgLayout: mode === "light" ? "#EEF1FA" : "#06382E",
+            colorBgContainer: mode === "light" ? "#FFFFFF" : "#0B4A3C",
+            colorBgElevated: mode === "light" ? "#FFFFFF" : "#0F5A49",
+            colorText: mode === "light" ? "#003B30" : "#EAF7F0",
+            colorBorder: mode === "light" ? "#D9E0EE" : "#1C6A58",
+          },
+          components: {
+            Button: { primaryColor: "#003B30", fontWeight: 700 },
+            Switch: { handleBg: "#ffffff" },
+          },
         }}
       >
         {children}

@@ -1,10 +1,5 @@
-import {
-  Refine,
-  GitHubBanner,
-  WelcomePage,
-  Authenticated,
-} from "@refinedev/core";
-import { DevtoolsPanel, DevtoolsProvider } from "@refinedev/devtools";
+import { Refine, Authenticated } from "@refinedev/core";
+import { DevtoolsProvider } from "@refinedev/devtools";
 import { RefineKbar, RefineKbarProvider } from "@refinedev/kbar";
 
 import {
@@ -30,11 +25,22 @@ import { dataProvider } from "./providers/data";
 import { ColorModeContextProvider } from "./contexts/color-mode";
 import { Header } from "./components/header";
 import authProvider from "./providers/auth";
+import { HomePage } from "./pages/home";
+import { GroupPage } from "./pages/group";
+import { EpisodePage } from "./pages/episode";
+
+const Brand = ({ tagline }: { tagline: string }) => (
+  <div className="auth-brand">
+    <span className="logo">🎬</span>
+    <h1>Group Episodes</h1>
+    <span className="sticker">{tagline}</span>
+    <p>Your friends' day, turned into a TV show.</p>
+  </div>
+);
 
 function App() {
   return (
     <BrowserRouter>
-      <GitHubBanner />
       <RefineKbarProvider>
         <ColorModeContextProvider>
           <AntdApp>
@@ -45,6 +51,18 @@ function App() {
                 authProvider={authProvider}
                 routerProvider={routerProvider}
                 notificationProvider={useNotificationProvider}
+                resources={[
+                  {
+                    name: "groups",
+                    list: "/",
+                    show: "/groups/:id",
+                    meta: { label: "My shows" },
+                  },
+                  { name: "episodes", show: "/episodes/:id" },
+                  { name: "updates" },
+                  { name: "group_members" },
+                  { name: "reactions" },
+                ]}
                 options={{
                   syncWithLocation: true,
                   warnWhenUnsavedChanges: true,
@@ -52,13 +70,77 @@ function App() {
                 }}
               >
                 <Routes>
-                  <Route index element={<WelcomePage />} />
+                  <Route
+                    element={
+                      <Authenticated
+                        key="authenticated-routes"
+                        fallback={<CatchAllNavigate to="/login" />}
+                      >
+                        <ThemedLayout
+                          Header={Header}
+                          Sider={(props) => <ThemedSider {...props} fixed />}
+                          Title={({ collapsed }) => (
+                            <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 19, color: "#fff", letterSpacing: "-0.02em" }}>
+                              {collapsed ? "🎬" : "🎬 Group Episodes"}
+                            </span>
+                          )}
+                        >
+                          <Outlet />
+                        </ThemedLayout>
+                      </Authenticated>
+                    }
+                  >
+                    <Route index element={<HomePage />} />
+                    <Route path="/groups/:id" element={<GroupPage />} />
+                    <Route path="/episodes/:id" element={<EpisodePage />} />
+                    <Route path="*" element={<ErrorComponent />} />
+                  </Route>
+
+                  <Route
+                    element={
+                      <Authenticated key="auth-pages" fallback={<Outlet />}>
+                        <NavigateToResource />
+                      </Authenticated>
+                    }
+                  >
+                    <Route
+                      path="/login"
+                      element={
+                        <AuthPage
+                          type="login"
+                          wrapperProps={{ className: "auth-wrap" }}
+                          title={<Brand tagline="Sign in to your show" />}
+                          formProps={{ initialValues: { email: "", password: "" } }}
+                        />
+                      }
+                    />
+                    <Route
+                      path="/register"
+                      element={
+                        <AuthPage
+                          type="register"
+                          wrapperProps={{ className: "auth-wrap" }}
+                          title={<Brand tagline="Join the cast" />}
+                          formProps={{ initialValues: { email: "", password: "" } }}
+                        />
+                      }
+                    />
+                    <Route
+                      path="/forgot-password"
+                      element={
+                        <AuthPage
+                          type="forgotPassword"
+                          wrapperProps={{ className: "auth-wrap" }}
+                          title={<Brand tagline="Plot twist: you forgot" />}
+                        />
+                      }
+                    />
+                  </Route>
                 </Routes>
                 <RefineKbar />
                 <UnsavedChangesNotifier />
                 <DocumentTitleHandler />
               </Refine>
-              <DevtoolsPanel />
             </DevtoolsProvider>
           </AntdApp>
         </ColorModeContextProvider>
