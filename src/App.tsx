@@ -28,11 +28,12 @@ import authProvider from "./providers/auth";
 import { HomePage } from "./pages/home";
 import { GroupPage } from "./pages/group";
 import { EpisodePage } from "./pages/episode";
+import { LandingPage } from "./pages/landing";
 
 const Brand = ({ tagline }: { tagline: string }) => (
   <div className="auth-brand">
-    <span className="logo">🎬</span>
-    <h1>Group Episodes</h1>
+    <span className="logo">🌀</span>
+    <h1>Plot Twist</h1>
     <span className="sticker">{tagline}</span>
     <p>Your friends' day, turned into a TV show.</p>
   </div>
@@ -74,14 +75,14 @@ function App() {
                     element={
                       <Authenticated
                         key="authenticated-routes"
-                        fallback={<CatchAllNavigate to="/login" />}
+                        fallback={<CatchAllNavigate to="/welcome" />}
                       >
                         <ThemedLayout
                           Header={Header}
                           Sider={(props) => <ThemedSider {...props} fixed />}
                           Title={({ collapsed }) => (
                             <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 19, color: "#fff", letterSpacing: "-0.02em" }}>
-                              {collapsed ? "🎬" : "🎬 Group Episodes"}
+                              {collapsed ? "🌀" : "🌀 Plot Twist"}
                             </span>
                           )}
                         >
@@ -103,6 +104,7 @@ function App() {
                       </Authenticated>
                     }
                   >
+                    <Route path="/welcome" element={<LandingPage />} />
                     <Route
                       path="/login"
                       element={
@@ -139,7 +141,7 @@ function App() {
                 </Routes>
                 <RefineKbar />
                 <UnsavedChangesNotifier />
-                <DocumentTitleHandler />
+                <DocumentTitleHandler handler={() => "Plot Twist"} />
               </Refine>
             </DevtoolsProvider>
           </AntdApp>
