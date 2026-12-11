@@ -85,7 +85,7 @@ export const EpisodePage = () => {
         <Title level={1} style={{ margin: "4px 0 8px", fontSize: "clamp(28px, 5vw, 44px)" }}>
           {ep.title}
         </Title>
-        {ep.genre && <Tag color="#A3E04A" style={{ color: "#003B30", fontSize: 14 }}>{ep.genre}</Tag>}
+        {ep.genre && <Tag color="#ffc9a3" style={{ color: "#2a3558", fontSize: 14 }}>{ep.genre}</Tag>}
         <Paragraph style={{ marginTop: 12, fontSize: 16, color: "var(--muted)", marginBottom: 0 }}>
           {ep.synopsis}
         </Paragraph>

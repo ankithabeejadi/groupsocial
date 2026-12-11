@@ -221,7 +221,7 @@ export const GroupPage = () => {
                 <Title level={4} style={{ margin: "2px 0 8px" }}>
                   {ep.title}
                 </Title>
-                {ep.genre && <Tag color="rgba(255,255,255,0.9)" style={{ color: "#003B30" }}>{ep.genre}</Tag>}
+                {ep.genre && <Tag color="rgba(255,255,255,0.9)" style={{ color: "#2a3558" }}>{ep.genre}</Tag>}
               </Card>
             ))}
           </Space>

@@ -6,7 +6,7 @@ import { supabaseClient } from "../../providers/supabase-client";
 import type { Group } from "../../types";
 
 const { Title, Text } = Typography;
-const CARD_COLORS = ["#A3E04A", "#D9DEFF", "#FFFFFF", "#CFEFE3"];
+const CARD_COLORS = ["#ffc9a3", "#D9DEFF", "#FFFFFF", "#d8ecf5"];
 
 export const HomePage = () => {
   const { message } = App.useApp();
@@ -87,14 +87,14 @@ export const HomePage = () => {
                 onClick={() => show("groups", g.id)}
                 style={{
                   background: CARD_COLORS[i % CARD_COLORS.length],
-                  color: "#003B30",
+                  color: "#2a3558",
                 }}
               >
                 <div className="big-emoji">{g.emoji}</div>
-                <Title level={4} style={{ margin: "10px 0 0", color: "#003B30" }}>
+                <Title level={4} style={{ margin: "10px 0 0", color: "#2a3558" }}>
                   {g.name}
                 </Title>
-                <Text style={{ color: "#003B30", opacity: 0.75 }}>
+                <Text style={{ color: "#2a3558", opacity: 0.75 }}>
                   New episode every day at {g.episode_hour}:00
                 </Text>
               </Card>
