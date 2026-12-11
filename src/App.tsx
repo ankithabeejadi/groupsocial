@@ -32,7 +32,7 @@ import { LandingPage } from "./pages/landing";
 
 const Brand = ({ tagline }: { tagline: string }) => (
   <div className="auth-brand">
-    <span className="logo">🌀</span>
+    <span className="logo" aria-hidden />
     <h1>Plot Twist</h1>
     <span className="sticker">{tagline}</span>
     <p>Your friends' day, turned into a TV show.</p>
@@ -82,7 +82,7 @@ function App() {
                           Sider={(props) => <ThemedSider {...props} fixed />}
                           Title={({ collapsed }) => (
                             <span style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 19, color: "#fff", letterSpacing: "-0.02em" }}>
-                              {collapsed ? "🌀" : "🌀 Plot Twist"}
+                              {collapsed ? "PT" : "Plot Twist"}
                             </span>
                           )}
                         >

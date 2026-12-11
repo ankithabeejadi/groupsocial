@@ -56,12 +56,12 @@
 }
 .actor-name {
   margin: .8cqw auto 0; width: max-content; max-width: 22cqw; font-size: 1.9cqw; font-weight: 800;
-  background: #fff; color: #2a3558; border-radius: 999px; padding: .3cqw 1.6cqw;
+  background: #fff; color: #1f463b; border-radius: 999px; padding: .3cqw 1.6cqw;
 }
-.actor-role { font-size: 1.5cqw; font-weight: 800; margin-top: .5cqw; padding: .2cqw 1.2cqw; border-radius: 999px; background: #ffc9a3; color: #2a3558; width: max-content; margin-inline: auto; }
+.actor-role { font-size: 1.5cqw; font-weight: 800; margin-top: .5cqw; padding: .2cqw 1.2cqw; border-radius: 999px; background: #cfe6b4; color: #1f463b; width: max-content; margin-inline: auto; }
 .line {
   position: absolute; bottom: calc(100% + 1.2cqw); left: 50%; transform: translateX(-50%);
-  background: #fff; color: #2a3558; font-weight: 800; font-size: 2.3cqw; line-height: 1.2;
+  background: #fff; color: #1f463b; font-weight: 800; font-size: 2.3cqw; line-height: 1.2;
   padding: 1cqw 1.8cqw; border-radius: 2.4cqw; width: max-content; max-width: 26cqw; text-align: center;
   box-shadow: 0 .8cqw 1.6cqw rgba(0,0,0,.25); animation: lineIn .45s cubic-bezier(.2,1.6,.4,1) 1.3s both;
 }
@@ -97,14 +97,14 @@
 
 /* ---- overlays ---- */
 .lower {
-  position: absolute; left: 0; top: 3.5cqw; background: #ffc9a3; color: #2a3558; font-weight: 800; font-size: 2.8cqw;
+  position: absolute; left: 0; top: 3.5cqw; background: #cfe6b4; color: #1f463b; font-weight: 800; font-size: 2.8cqw;
   padding: 1cqw 3cqw 1cqw 3cqw; border-radius: 0 3cqw 3cqw 0; letter-spacing: -.02em;
   animation: slideRight .5s cubic-bezier(.2,1.2,.4,1) both, fadeOut .6s ease 4s both;
 }
 @keyframes slideRight { from { transform: translateX(-100%); } to { transform: translateX(0); } }
 @keyframes fadeOut { to { opacity: 0; transform: translateX(-30%); } }
 .caption {
-  position: absolute; left: 5cqw; right: 5cqw; bottom: 2cqw; background: rgba(22,28,53, .82); backdrop-filter: blur(4px);
+  position: absolute; left: 5cqw; right: 5cqw; bottom: 2cqw; background: rgba(16,38,32, .82); backdrop-filter: blur(4px);
   border-radius: 1.8cqw; padding: .7cqw 1.8cqw; font-size: 1.6cqw; line-height: 1.35; font-weight: 600; text-align: center;
 }
 .caption .w { opacity: .42; transition: opacity .15s; }
@@ -113,17 +113,17 @@
 
 /* ---- cards (title, cliffhanger, credits, end) ---- */
 .card3 { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 5cqw; overflow: hidden; }
-.card3.title { background: #3d4b78; }
-.card3.cliff { background: #ffc9a3; color: #2a3558; }
-.card3.end, .card3.credits { background: #2a3558; }
-.card3::before { content: ""; position: absolute; right: 6cqw; top: 0; width: 18cqw; height: 9cqw; border: 4cqw solid #5766a0; border-top: 0; border-radius: 0 0 18cqw 18cqw; }
-.card3.cliff::before { border-color: #2a3558; }
-.card3::after { content: ""; position: absolute; left: -5cqw; bottom: -5cqw; width: 20cqw; height: 20cqw; border: 4.5cqw solid #ffc9a3; border-radius: 50%; }
-.card3.cliff::after { border-color: #2a3558; }
+.card3.title { background: #2f5d50; }
+.card3.cliff { background: #cfe6b4; color: #1f463b; }
+.card3.end, .card3.credits { background: #1f463b; }
+.card3::before { content: ""; position: absolute; right: 6cqw; top: 0; width: 18cqw; height: 9cqw; border: 4cqw solid #4d8472; border-top: 0; border-radius: 0 0 18cqw 18cqw; }
+.card3.cliff::before { border-color: #1f463b; }
+.card3::after { content: ""; position: absolute; left: -5cqw; bottom: -5cqw; width: 20cqw; height: 20cqw; border: 4.5cqw solid #cfe6b4; border-radius: 50%; }
+.card3.cliff::after { border-color: #1f463b; }
 .card3 > * { position: relative; z-index: 1; }
 .t-small { font-size: 2.2cqw; font-weight: 800; letter-spacing: .25em; text-transform: uppercase; opacity: .85; }
 .t-big { font-size: 7.4cqw; font-weight: 800; line-height: 1.02; letter-spacing: -.035em; margin: 1.4cqw 0; animation: titleIn .9s cubic-bezier(.2,1.2,.4,1) both; }
-.t-chip { display: inline-block; font-size: 2.2cqw; font-weight: 800; background: #ffc9a3; color: #2a3558; border-radius: 999px; padding: .6cqw 2.2cqw; }
+.t-chip { display: inline-block; font-size: 2.2cqw; font-weight: 800; background: #cfe6b4; color: #1f463b; border-radius: 999px; padding: .6cqw 2.2cqw; }
 .t-syn { font-size: 2.3cqw; max-width: 64cqw; margin: 2cqw auto 0; opacity: .92; line-height: 1.4; }
 @keyframes titleIn { from { transform: scale(.7) translateY(3cqw); opacity: 0; } to { transform: none; opacity: 1; } }
 .cliff .t-big { animation: crashIn .7s cubic-bezier(.2,1.6,.4,1) both; font-size: 5.6cqw; }
@@ -136,7 +136,7 @@
   position: absolute; inset: 0; display: grid; place-items: end center; padding-bottom: 5cqw; cursor: pointer; background: transparent; border: 0; color: #fff; width: 100%;
 }
 .big-play span {
-  width: 9cqw; height: 9cqw; border-radius: 50%; background: #ffc9a3; color: #2a3558; display: grid; place-items: center; font-size: 4cqw; padding-left: .6cqw;
+  width: 9cqw; height: 9cqw; border-radius: 50%; background: #cfe6b4; color: #1f463b; display: grid; place-items: center; font-size: 4cqw; padding-left: .6cqw;
   box-shadow: 0 1.4cqw 3cqw rgba(0,0,0,.35); transition: transform .15s;
 }
 .big-play:hover span { transform: scale(1.08); }
@@ -147,5 +147,5 @@
 .controls .ant-btn-default { background: rgba(255,255,255,.12); border-color: transparent !important; color: #fff; }
 .segs { display: flex; gap: 4px; flex: 1; min-width: 0; }
 .seg { flex: 1; height: 8px; border-radius: 999px; background: rgba(255,255,255,.22); border: 0; padding: 0; cursor: pointer; }
-.seg.done { background: rgba(255,201,163,.65); }
-.seg.now { background: #ffc9a3; }
+.seg.done { background: rgba(207,230,180,.65); }
+.seg.now { background: #cfe6b4; }

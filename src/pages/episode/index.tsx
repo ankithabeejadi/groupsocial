@@ -85,7 +85,7 @@ export const EpisodePage = () => {
         <Title level={1} style={{ margin: "4px 0 8px", fontSize: "clamp(28px, 5vw, 44px)" }}>
           {ep.title}
         </Title>
-        {ep.genre && <Tag color="#ffc9a3" style={{ color: "#2a3558", fontSize: 14 }}>{ep.genre}</Tag>}
+        {ep.genre && <Tag color="#cfe6b4" style={{ color: "#1f463b", fontSize: 14 }}>{ep.genre}</Tag>}
         <Paragraph style={{ marginTop: 12, fontSize: 16, color: "var(--muted)", marginBottom: 0 }}>
           {ep.synopsis}
         </Paragraph>
@@ -111,7 +111,7 @@ export const EpisodePage = () => {
         })}
       </Space>
 
-      <Card title="🎭 Cast">
+      <Card title="Cast">
         <Space direction="vertical" style={{ width: "100%" }} size="middle">
           {ep.episode_cast?.map((c) => (
             <Space key={`${c.user_id}-${c.role}`} align="start">
@@ -133,7 +133,7 @@ export const EpisodePage = () => {
         items={[
           {
             key: "script",
-            label: <Text strong>📜 Read the script</Text>,
+            label: <Text strong>Read the script</Text>,
             children: (
               <Space direction="vertical" style={{ width: "100%" }}>
                 {ep.scenes.map((s, i) => (

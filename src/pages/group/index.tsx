@@ -125,7 +125,7 @@ export const GroupPage = () => {
         </Space>
       </div>
 
-      <Card title="What happened? 👀">
+      <Card title="What happened?">
         <Input.TextArea
           value={body}
           onChange={(e) => setBody(e.target.value)}
@@ -166,11 +166,11 @@ export const GroupPage = () => {
               disabled={updates.data.length === 0}
               onClick={() => generate(false)}
             >
-              🎬 Generate today's episode
+              Generate today's episode
             </Button>
             {isOwner && (
               <Button loading={generating} onClick={() => generate(true)}>
-                🔁 Regenerate
+                Regenerate
               </Button>
             )}
           </Space>
@@ -204,7 +204,7 @@ export const GroupPage = () => {
       </div>
 
       <div>
-        <Title level={4}>📺 Past episodes</Title>
+        <Title level={4}>Past episodes</Title>
         {episodes.data.length === 0 ? (
           <Empty description="Your first episode drops after the first day of updates." />
         ) : (
@@ -221,7 +221,7 @@ export const GroupPage = () => {
                 <Title level={4} style={{ margin: "2px 0 8px" }}>
                   {ep.title}
                 </Title>
-                {ep.genre && <Tag color="rgba(255,255,255,0.9)" style={{ color: "#2a3558" }}>{ep.genre}</Tag>}
+                {ep.genre && <Tag color="rgba(255,255,255,0.9)" style={{ color: "#1f463b" }}>{ep.genre}</Tag>}
               </Card>
             ))}
           </Space>

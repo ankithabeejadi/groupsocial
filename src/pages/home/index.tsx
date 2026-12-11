@@ -6,7 +6,7 @@ import { supabaseClient } from "../../providers/supabase-client";
 import type { Group } from "../../types";
 
 const { Title, Text } = Typography;
-const CARD_COLORS = ["#ffc9a3", "#D9DEFF", "#FFFFFF", "#d8ecf5"];
+const CARD_COLORS = ["#cfe6b4", "#D9DEFF", "#FFFFFF", "#d9eee3"];
 
 export const HomePage = () => {
   const { message } = App.useApp();
@@ -48,7 +48,7 @@ export const HomePage = () => {
   return (
     <Space direction="vertical" size="large" style={{ width: "100%" }}>
       <div className="hero">
-        <Title level={2}>🎬 Your shows</Title>
+        <Title level={2}>Your shows</Title>
         <Text style={{ fontSize: 16, fontWeight: 600 }}>
           Every group is a show. Every day is an episode.
         </Text>
@@ -56,7 +56,7 @@ export const HomePage = () => {
 
       <Space wrap>
         <Button type="primary" size="large" onClick={() => setCreateOpen(true)}>
-          ✨ Start a new group
+          Start a new group
         </Button>
         <Space.Compact>
           <Input
@@ -87,14 +87,14 @@ export const HomePage = () => {
                 onClick={() => show("groups", g.id)}
                 style={{
                   background: CARD_COLORS[i % CARD_COLORS.length],
-                  color: "#2a3558",
+                  color: "#1f463b",
                 }}
               >
                 <div className="big-emoji">{g.emoji}</div>
-                <Title level={4} style={{ margin: "10px 0 0", color: "#2a3558" }}>
+                <Title level={4} style={{ margin: "10px 0 0", color: "#1f463b" }}>
                   {g.name}
                 </Title>
-                <Text style={{ color: "#2a3558", opacity: 0.75 }}>
+                <Text style={{ color: "#1f463b", opacity: 0.75 }}>
                   New episode every day at {g.episode_hour}:00
                 </Text>
               </Card>

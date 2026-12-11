@@ -9,9 +9,9 @@ const CAST = [
 ];
 
 const STEPS = [
-  { i: "✍️", t: "Post your day", d: "Drop quick updates in your group all day. Off-the-record posts stay out of the show." },
-  { i: "✨", t: "AI writes the episode", d: "At night your day becomes a 30-second animated episode with heroes, villains and a cliffhanger." },
-  { i: "🏆", t: "Watch, react, compete", d: "Replay with the squad, react to scenes, and climb the monthly leaderboard." },
+  { i: "01", t: "Post your day", d: "Drop quick updates in your group all day. Off-the-record posts stay out of the show." },
+  { i: "02", t: "AI writes the episode", d: "At night your day becomes a 30-second animated episode with heroes, villains and a cliffhanger." },
+  { i: "03", t: "Watch, react, compete", d: "Replay with the squad, react to scenes, and climb the monthly leaderboard." },
 ];
 
 export function LandingPage() {
@@ -19,7 +19,7 @@ export function LandingPage() {
   return (
     <div className="landing">
       <header className="l-nav">
-        <span className="l-logo">🌀 Plot Twist</span>
+        <span className="l-logo">Plot Twist</span>
         <div className="l-nav-actions">
           <Link to="/login" className="l-link">Sign in</Link>
           <Link to="/register" className="l-btn l-btn-sm">Join free</Link>

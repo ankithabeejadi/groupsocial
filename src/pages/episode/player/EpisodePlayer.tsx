@@ -192,7 +192,7 @@ export const EpisodePlayer = ({
       return (
         <div className="card3 end">
           <div>
-            <div className="t-big" style={{ fontSize: "6cqw" }}>That's a wrap! 🎬</div>
+            <div className="t-big" style={{ fontSize: "6cqw" }}>That's a wrap!</div>
             <Button type="primary" onClick={() => start(0)}>↻ Watch again</Button>
           </div>
         </div>
@@ -232,7 +232,7 @@ export const EpisodePlayer = ({
                 {c.profiles.avatar_emoji} {c.profiles.display_name} — {ROLE_STYLE[c.role].label}
               </div>
             ))}
-            <div style={{ marginTop: "2cqw", opacity: 0.7 }}>Made with 💚 by your friends</div>
+            <div style={{ marginTop: "2cqw", opacity: 0.7 }}>Made by your friends</div>
           </div>
         </div>
       );
@@ -306,8 +306,8 @@ export const EpisodePlayer = ({
             />
           ))}
         </div>
-        <Button onClick={() => setVoiceOn((v) => !v)} aria-label="Toggle narrator">{voiceOn ? "🗣️" : "🔇"}</Button>
-        <Button onClick={() => setMusicOn((v) => !v)} aria-label="Toggle music">{musicOn ? "🎵" : "🎵̸"}</Button>
+        <Button onClick={() => setVoiceOn((v) => !v)} aria-label="Toggle narrator">{voiceOn ? "Voice on" : "Voice off"}</Button>
+        <Button onClick={() => setMusicOn((v) => !v)} aria-label="Toggle music">{musicOn ? "Music on" : "Music off"}</Button>
         <Button onClick={fullscreen} aria-label="Fullscreen">⛶</Button>
       </div>
     </div>
